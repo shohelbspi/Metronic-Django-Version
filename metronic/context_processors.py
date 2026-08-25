@@ -4,8 +4,6 @@ from .models import Notification, Setting
 
 
 def site_settings(request):
-    """Replaces the Laravel `settings()` global helper: a cached key/value
-    dict of every Setting row, available in every template as `settings`."""
 
     def _load():
         return dict(Setting.objects.values_list('option', 'text'))

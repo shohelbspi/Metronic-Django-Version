@@ -1,13 +1,6 @@
-"""Static equivalent of Laravel's Config/sidebar.php -- the nav tree rendered
-by the {% sidebar %} template tag. Each non-header entry may declare a
-`permission` codename (checked via `user.has_permission`, with the usual
-superadmin bypass); omitting it means "visible to any authenticated user".
 
-Other apps own their own menu entries in an app-level `sidebar_menu.py`
-(e.g. course.sidebar_menu.COURSE_SIDEBAR_MENU) and are appended below, so
-this file doesn't have to grow with every new app."""
-
-from course.sidebar_menu import COURSE_SIDEBAR_MENU
+# example of other app siderbar use
+# from course.sidebar_menu import COURSE_SIDEBAR_MENU
 
 SIDEBAR_MENU = [
     {'header': 'Navigation'},
@@ -45,4 +38,5 @@ SIDEBAR_MENU = [
         'url': '/authorization/app-modules/',
         'superadmin_only': True,
     },
-] + COURSE_SIDEBAR_MENU
+] 
+# + COURSE_SIDEBAR_MENU

@@ -7,7 +7,6 @@ from .views import auth, modules, notifications, roles, settings, users
 app_name = 'metronic'
 
 urlpatterns = [
-    # Auth
     path('login/', auth.login_view, name='login'),
     path('logout/', auth.logout_view, name='logout'),
     path('locale-change/<str:locale>/', auth.change_locale, name='locale_change'),

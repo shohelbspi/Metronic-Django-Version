@@ -48,7 +48,6 @@ class RolePermission(models.Model):
 
 
 class FileableMixin(models.Model):
-    """Mirrors the Laravel `Fileable` trait via a generic relation to File."""
 
     files = GenericRelation('metronic.File', content_type_field='content_type', object_id_field='object_id')
 

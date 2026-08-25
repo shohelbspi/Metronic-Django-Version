@@ -2,137 +2,410 @@
 {% load static %}
 
 {% block content %}
-<div class="pos-auth-wrapper min-vh-100 d-flex align-items-center justify-content-center py-10 px-4 position-relative overflow-hidden" style="background-color: #F1F5F9;">
-    <div class="pos-bg-pattern position-absolute top-0 start-0 w-100 h-100 opacity-25" style="background-image: radial-gradient(#0F172A 1px, transparent 1px); background-size: 24px 24px;"></div>
-    <div class="pos-bg-accent-bar position-absolute top-0 start-0 w-100" style="height: 6px; background: linear-gradient(90deg, #0F172A 0%, #059669 100%);"></div>
+<div class="auth-modern min-vh-100 d-flex">
 
-    <div class="container position-relative z-index-2 max-w-550px">
-        <div class="row align-items-center justify-content-center g-0">
-            <div class="col-12">
-                <div class="card rounded-0 border-0 bg-white" style="border: 1px solid #CBD5E1 !important; box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);">
-                    <div class="card-header rounded-0 px-8 py-6" style="border-top: 3px solid #0F172A !important; border-left: none !important; border-right: none !important; border-bottom: 1px solid #CBD5E1 !important; background-color: #F8FAFC !important;">
-                        <div class="d-flex align-items-center justify-content-between w-100">
-                            <div class="d-flex align-items-center gap-3">
-                                <div class="p-2 bg-white d-inline-flex align-items-center justify-content-center" style="border: 1px solid #CBD5E1;">
-                                    <img src="{% if settings.login_logo %}{{ MEDIA_URL }}{{ settings.login_logo }}{% else %}{% static 'metronic/img/isotope_p2.png' %}{% endif %}" alt="Brand Logo"
-                                        class="img-fluid" style="width: 32px; height: 32px; object-fit: contain;" />
-                                </div>
-                                <div>
-                                    <h3 class="fw-extrabold mb-0 fs-4" style="color: #0F172A;">SIGN IN</h3>
-                                    <div class="fs-7 fw-medium" style="color: #64748B;">Enter your credentials to access your account</div>
-                                </div>
-                            </div>
-                            <span class="badge rounded-0 px-3 py-2 fw-bold text-uppercase" style="background-color: #0F172A; color: #FFFFFF;">LOGIN</span>
-                        </div>
-                    </div>
+    <!-- Left panel: brand / illustration -->
+    <div class="auth-modern-left d-none d-lg-flex col-lg-6 position-relative overflow-hidden flex-column justify-content-between p-12">
+        <div class="auth-modern-shape auth-modern-shape-1"></div>
+        <div class="auth-modern-shape auth-modern-shape-2"></div>
+        <div class="auth-modern-shape auth-modern-shape-3"></div>
+        <div class="auth-modern-dotgrid"></div>
 
-                    <div class="card-body d-flex flex-column justify-content-center p-8 p-lg-12">
-                        <form method="post" class="form w-100" id="kt_sign_in_form">
-                            {% csrf_token %}
+        <div class="position-relative z-index-2 d-flex align-items-center gap-3">
+            <div class="auth-modern-logo-badge d-flex align-items-center justify-content-center">
+                <img src="{% if settings.login_logo %}{{ MEDIA_URL }}{{ settings.login_logo }}{% else %}{% static 'metronic/img/isotope_p2.png' %}{% endif %}" alt="Brand Logo" class="img-fluid" style="width: 26px; height: 26px; object-fit: contain;" />
+            </div>
+            <span class="fw-bold fs-5 text-white">{{ settings.application_name|default:"Isotope IT" }}</span>
+        </div>
 
-                            <div class="mb-6">
-                                <label class="form-label fw-bold fs-7 text-uppercase mb-2" style="color: #0F172A;">Email Address</label>
-                                <div class="input-group">
-                                    <span class="input-group-text rounded-0 border-end-0 bg-slate-subtle px-4" style="border-color: #CBD5E1; background-color: #F1F5F9;">
-                                        <i class="fa-solid fa-envelope fs-6" style="color: #0F172A;"></i>
-                                    </span>
-                                    <input type="email" placeholder="email@domain.com" name="email"
-                                        class="form-control form-control-lg rounded-0 border-start-0 fs-6" style="border-color: #CBD5E1; color: #0F172A; background-color: #FFFFFF;" required autofocus />
-                                </div>
-                                {% if form.non_field_errors %}
-                                <ul class='text-danger fs-7 mt-2 mb-0 list-unstyled ps-0 fw-semibold'>
-                                    {% for message in form.non_field_errors %}
-                                    <li class="d-flex align-items-center gap-1"><i class="fa-solid fa-triangle-exclamation"></i> {{ message }}</li>
-                                    {% endfor %}
-                                </ul>
-                                {% endif %}
-                            </div>
+        <div class="position-relative z-index-2">
+            <h1 class="text-white fw-bold mb-4 auth-modern-headline">Manage everything<br>in one place.</h1>
+            <p class="text-white-50 fs-6 mb-8" style="max-width: 420px;">Sign in to access your dashboard, track performance, and stay on top of your workflow &mdash; all from a single, secure workspace.</p>
 
-                            <div class="mb-6">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <label class="form-label fw-bold fs-7 text-uppercase mb-0" style="color: #0F172A;">Password</label>
-                                </div>
-                                <div class="input-group">
-                                    <span class="input-group-text rounded-0 border-end-0 bg-slate-subtle px-4" style="border-color: #CBD5E1; background-color: #F1F5F9;">
-                                        <i class="fa-solid fa-key fs-6" style="color: #0F172A;"></i>
-                                    </span>
-                                    <input type="password" name="password" placeholder="••••••••••••"
-                                        class="form-control form-control-lg rounded-0 border-start-0 fs-6" style="border-color: #CBD5E1; color: #0F172A; background-color: #FFFFFF;" autocomplete="off" required />
-                                </div>
-                                <div class="text-end mt-2">
-                                    <a href="{% url 'metronic:password_reset' %}" class="fs-8 fw-semibold text-hover-primary" style="color: #64748B;">Forgot password?</a>
-                                </div>
-                            </div>
+            <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+                <li class="d-flex align-items-center gap-3 text-white-50 fs-7">
+                    <span class="auth-modern-check"><i class="fa-solid fa-check"></i></span>
+                    Enterprise-grade security &amp; encryption
+                </li>
+                <li class="d-flex align-items-center gap-3 text-white-50 fs-7">
+                    <span class="auth-modern-check"><i class="fa-solid fa-check"></i></span>
+                    Real-time analytics &amp; reporting
+                </li>
+                <li class="d-flex align-items-center gap-3 text-white-50 fs-7">
+                    <span class="auth-modern-check"><i class="fa-solid fa-check"></i></span>
+                    Trusted by teams worldwide
+                </li>
+            </ul>
+        </div>
 
-                            <div class="d-flex align-items-center justify-content-between mb-8">
-                                <div class="form-check">
-                                    <input class="form-check-input rounded-0 cursor-pointer" type="checkbox" name="remember" id="remember" style="border-color: #CBD5E1; width: 18px; height: 18px;" checked>
-                                    <label class="form-check-label fs-7 fw-semibold ms-1 cursor-pointer" for="remember" style="color: #0F172A;">
-                                        Remember me
-                                    </label>
-                                </div>
-                            </div>
+        <div class="position-relative z-index-2 text-white-50 fs-8">
+            &copy; {% now "Y" %} {{ settings.application_name|default:"Isotope IT" }}. All rights reserved.
+        </div>
+    </div>
 
-                            <div class="d-grid">
-                                <button type="submit" class="btn btn-emerald-sharp-fullwidth fw-bold text-white d-flex align-items-center justify-content-center gap-2 fs-6 tracking-wide text-uppercase" style="background-color: #059669 !important; border-radius: 0px !important; height: 56px; border: none; box-shadow: 0 4px 6px -1px rgba(5, 150, 105, 0.2);">
-                                    <i class="fa-solid fa-right-to-bracket fs-5 text-white" style="color: #FFFFFF !important; font-weight: 900 !important; opacity: 1;"></i> SIGN IN
-                                </button>
-                            </div>
-                        </form>
-                    </div>
+    <!-- Right panel: form -->
+    <div class="auth-modern-right col-12 col-lg-6 d-flex align-items-center justify-content-center p-6 p-lg-10">
+        <div class="auth-modern-card w-100" style="max-width: 420px;">
 
-                    <div class="card-footer rounded-0 py-4 px-8 border-top" style="border-color: #E2E8F0 !important; background-color: #F8FAFC;">
-                        <div class="d-flex align-items-center justify-content-between text-muted fs-8">
-                            <span class="d-flex align-items-center gap-1" style="color: #64748B;"><i class="fa-solid fa-lock text-slate" style="color: #0F172A;"></i> SSL Encrypted Terminal Access</span>
-                            <span class="fw-bold font-monospace" style="color: #0F172A;">STATUS: ONLINE</span>
-                        </div>
-                    </div>
+            <div class="d-flex d-lg-none align-items-center gap-3 mb-10">
+                <div class="auth-modern-logo-badge auth-modern-logo-badge-light d-flex align-items-center justify-content-center">
+                    <img src="{% if settings.login_logo %}{{ MEDIA_URL }}{{ settings.login_logo }}{% else %}{% static 'metronic/img/isotope_p2.png' %}{% endif %}" alt="Brand Logo" class="img-fluid" style="width: 22px; height: 22px; object-fit: contain;" />
                 </div>
+                <span class="fw-bold fs-5" style="color: #1E293B;">{{ settings.application_name|default:"Isotope IT" }}</span>
             </div>
 
+            <div class="mb-8">
+                <h2 class="fw-bold mb-2" style="color: #1E293B;">Welcome back</h2>
+                <p class="fs-6 mb-0" style="color: #64748B;">Sign in to your account to continue</p>
+            </div>
+
+            {% if form.non_field_errors %}
+            <div class="auth-modern-alert mb-6">
+                {% for message in form.non_field_errors %}
+                <div class="d-flex align-items-start gap-2"><i class="fa-solid fa-circle-exclamation mt-1"></i><span>{{ message }}</span></div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <form method="post" class="w-100" id="kt_sign_in_form" novalidate>
+                {% csrf_token %}
+                {% if request.GET.next %}<input type="hidden" name="next" value="{{ request.GET.next }}">{% endif %}
+
+                <div class="mb-5">
+                    <label for="email" class="auth-modern-label">Email address</label>
+                    <div class="auth-modern-input-wrap">
+                        <i class="fa-solid fa-envelope auth-modern-input-icon"></i>
+                        <input type="email" id="email" name="email" placeholder="name@company.com" class="auth-modern-input" required autofocus autocomplete="email" />
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <label for="password" class="auth-modern-label mb-0">Password</label>
+                        <a href="{% url 'metronic:password_reset' %}" class="auth-modern-link fs-8">Forgot password?</a>
+                    </div>
+                    <div class="auth-modern-input-wrap">
+                        <i class="fa-solid fa-lock auth-modern-input-icon"></i>
+                        <input type="password" id="password" name="password" placeholder="Enter your password" class="auth-modern-input auth-modern-input-pw" autocomplete="current-password" required />
+                        <button type="button" id="togglePassword" class="auth-modern-eye" aria-label="Show password">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center justify-content-between mb-7">
+                    <div class="form-check d-flex align-items-center">
+                        <input class="auth-modern-checkbox form-check-input" type="checkbox" name="remember" id="remember">
+                        <label class="form-check-label fs-7 ms-2 cursor-pointer" for="remember" style="color: #334155;">Remember me</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="auth-modern-btn w-100">
+                    Sign In
+                </button>
+            </form>
+
+            <div class="text-center mt-10">
+                <span class="fs-8" style="color: #94A3B8;"><i class="fa-solid fa-lock me-1"></i> Secured with 256-bit SSL encryption</span>
+            </div>
         </div>
     </div>
 </div>
-
 {% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-    body {
-        background-color: #F1F5F9 !important;
+    body,
+    .auth-modern-right,
+    .auth-modern-right input,
+    .auth-modern-right button {
         font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
 
-    .max-w-550px {
-        max-width: 550px;
+    .auth-modern {
+        background-color: #F8FAFC;
     }
 
-    .card, .form-control, .input-group-text, .btn, .form-check-input, .badge {
-        border-radius: 0px !important;
+    /* ---------- Left panel ---------- */
+    .auth-modern-left {
+        background: linear-gradient(135deg, #1E293B 0%, #312E81 55%, #6366F1 100%);
     }
 
-    .form-control:focus {
-        border-color: #0F172A !important;
-        box-shadow: 0 0 0 1px #0F172A !important;
+    .auth-modern-headline {
+        font-size: 2.5rem;
+        line-height: 1.2;
     }
 
-    .btn-emerald-sharp-fullwidth {
-        background-color: #059669 !important;
-        color: #ffffff !important;
-        border-radius: 0px !important;
-        height: 56px;
-        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    .auth-modern-logo-badge {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
-    .btn-emerald-sharp-fullwidth:hover {
-        background-color: #047857 !important;
+    .auth-modern-logo-badge-light {
+        background: #F1F5F9;
+        border: 1px solid #E2E8F0;
+    }
+
+    .auth-modern-check {
+        width: 22px;
+        height: 22px;
+        min-width: 22px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.15);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        color: #ffffff;
+    }
+
+    .auth-modern-dotgrid {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+        background-size: 22px 22px;
+        pointer-events: none;
+    }
+
+    .auth-modern-shape {
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .auth-modern-shape-1 {
+        width: 380px;
+        height: 380px;
+        top: -120px;
+        right: -120px;
+        background: radial-gradient(circle at 30% 30%, rgba(99, 102, 241, 0.55), transparent 70%);
+    }
+
+    .auth-modern-shape-2 {
+        width: 260px;
+        height: 260px;
+        bottom: -80px;
+        left: -80px;
+        border-radius: 30% 70% 60% 40% / 40% 40% 60% 60%;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .auth-modern-shape-3 {
+        width: 140px;
+        height: 140px;
+        bottom: 30%;
+        right: 8%;
+        border-radius: 24px;
+        transform: rotate(20deg);
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* ---------- Right panel / form ---------- */
+    .auth-modern-right {
+        position: relative;
+        background-color: #F1F5F9;
+        background-image:
+            radial-gradient(circle at 100% 0%, rgba(99, 102, 241, 0.10), transparent 45%),
+            radial-gradient(circle at 0% 100%, rgba(79, 70, 229, 0.08), transparent 40%),
+            radial-gradient(rgba(99, 102, 241, 0.10) 1px, transparent 1px);
+        background-size: auto, auto, 24px 24px;
+        overflow: hidden;
+    }
+
+    .auth-modern-card {
+        position: relative;
+        z-index: 1;
+        background: #ffffff;
+        border-radius: 22px;
+        padding: 2.75rem 2.5rem;
+        box-shadow:
+            0 1px 2px rgba(15, 23, 42, 0.04),
+            0 20px 45px -12px rgba(30, 41, 59, 0.18),
+            0 0 0 1px rgba(226, 232, 240, 0.8);
+        animation: auth-modern-card-in 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes auth-modern-card-in {
+        from {
+            opacity: 0;
+            transform: translateY(10px) scale(0.98);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        .auth-modern-card {
+            padding: 2rem 1.5rem;
+            border-radius: 18px;
+        }
+    }
+
+    .auth-modern-label {
+        display: block;
+        font-size: 0.825rem;
+        font-weight: 600;
+        color: #334155;
+        margin-bottom: 0.5rem;
+    }
+
+    .auth-modern-link {
+        color: #6366F1;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .auth-modern-link:hover {
+        color: #4F46E5;
+        text-decoration: underline;
+    }
+
+    .auth-modern-input-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .auth-modern-input-icon {
+        position: absolute;
+        left: 14px;
+        color: #94A3B8;
+        font-size: 0.9rem;
+        pointer-events: none;
+    }
+
+    .auth-modern-input {
+        width: 100%;
+        height: 48px;
+        padding: 0 16px 0 42px;
+        border: 1px solid #E2E8F0;
+        border-radius: 10px;
+        background-color: #ffffff;
+        color: #1E293B;
+        font-size: 0.95rem;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .auth-modern-input-pw {
+        padding-right: 44px;
+    }
+
+    .auth-modern-input::placeholder {
+        color: #94A3B8;
+    }
+
+    .auth-modern-input:focus {
+        outline: none;
+        border-color: #6366F1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    }
+
+    .auth-modern-input:invalid:not(:placeholder-shown):not(:focus) {
+        border-color: #FCA5A5;
+    }
+
+    .auth-modern-eye {
+        position: absolute;
+        right: 14px;
+        background: none;
+        border: none;
+        color: #94A3B8;
+        padding: 4px;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    .auth-modern-eye:hover {
+        color: #6366F1;
+    }
+
+    .auth-modern-checkbox {
+        width: 18px;
+        height: 18px;
+        border-radius: 5px;
+        border: 1px solid #CBD5E1;
+        cursor: pointer;
+    }
+
+    .auth-modern-checkbox:checked {
+        background-color: #6366F1;
+        border-color: #6366F1;
+    }
+
+    .auth-modern-btn {
+        height: 48px;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);
+        color: #ffffff;
+        font-weight: 600;
+        font-size: 0.95rem;
+        letter-spacing: 0.01em;
+        box-shadow: 0 4px 10px -2px rgba(99, 102, 241, 0.4);
+        transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .auth-modern-btn:hover {
+        filter: brightness(1.06);
+        box-shadow: 0 6px 16px -2px rgba(99, 102, 241, 0.5);
         transform: translateY(-1px);
-        box-shadow: 0 6px 12px -2px rgba(5, 150, 105, 0.3) !important;
     }
 
-    .btn-emerald-sharp-fullwidth:active {
+    .auth-modern-btn:active {
         transform: translateY(0);
     }
+
+    .auth-modern-btn:focus-visible {
+        outline: 2px solid #4F46E5;
+        outline-offset: 2px;
+    }
+
+    .auth-modern-alert {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 12px 14px;
+        border-radius: 10px;
+        background-color: #FEF2F2;
+        border: 1px solid #FECACA;
+        color: #DC2626;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+
+    @media (max-width: 991.98px) {
+        .auth-modern-right {
+            min-height: 100vh;
+        }
+    }
 </style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var toggleBtn = document.getElementById('togglePassword');
+        var passwordInput = document.getElementById('password');
+        if (toggleBtn && passwordInput) {
+            toggleBtn.addEventListener('click', function () {
+                var showing = passwordInput.getAttribute('type') === 'text';
+                passwordInput.setAttribute('type', showing ? 'password' : 'text');
+                toggleBtn.querySelector('i').classList.toggle('fa-eye');
+                toggleBtn.querySelector('i').classList.toggle('fa-eye-slash');
+                toggleBtn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+            });
+        }
+    });
+</script>
 {% endblock %}

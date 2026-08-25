@@ -1,7 +1,14 @@
 {% extends "metronic/master.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link href="{% static 'metronic/css/user-management.css' %}" rel="stylesheet" type="text/css" />
+{% endblock %}
 
 {% block page_actions %}
-<a href="{% url 'metronic:authorization_roles_index' %}" class="btn btn-sm btn-isotope fw-bold">List</a>
+<a href="{% url 'metronic:authorization_roles_index' %}" class="btn btn-sm btn-isotope fw-bold">
+    <i class="fas fa-arrow-left me-1"></i>List
+</a>
 <button type="submit" form="role-form" class="btn btn-sm btn-isotope fw-bold ms-1">
     <i class="fas fa-paper-plane"></i>
     Save
@@ -9,113 +16,169 @@
 {% endblock %}
 
 {% block content %}
-<div class="col-12 mb-2">
-    <div class="row">
-        <div class="col-12 mb-2">
-            <div class="form-check form-switch mb-2">
-                <input type="checkbox" id="select-all-checkbox" class="form-check-input">
-                <label class="form-check-label fw-bold ms-2" for="select-all-checkbox">Select All</label>
+<form action="{% url 'metronic:authorization_roles_update' role.pk %}" method="post" id="role-form">
+    {% csrf_token %}
+</form>
+
+<div class="col-12 mb-4">
+    <div class="um-card">
+        <div class="um-hero">
+            <div class="um-hero-dotgrid"></div>
+            <div class="um-hero-shape um-hero-shape-1"></div>
+            <div class="um-hero-shape um-hero-shape-2"></div>
+
+            <div class="um-hero-content">
+                <span class="um-hero-icon"><i class="fas fa-user-shield"></i></span>
+                <div class="um-hero-text">
+                    <h1>Edit Role</h1>
+                    <p>Update the name and permissions for {{ role.title }}.</p>
+                </div>
+            </div>
+
+            <div class="um-hero-count">
+                <i class="fas fa-key"></i>
+                <span><strong id="um-perm-selected">0</strong> of <span id="um-perm-total">0</span> permissions selected</span>
             </div>
         </div>
-        <div class="col-12 mb-4">
-            <div class="card">
-                <div class="card-body">
-                    <div class="row">
-                        <form action="{% url 'metronic:authorization_roles_update' role.pk %}" method="post"
-                            id="role-form">
-                            {% csrf_token %}
-                        </form>
-                        <div class="col-4 mb-2">
-                            <label for="">Role Name: </label>
-                            <input name="title" form="role-form" type="text" class="form-control form-control-sm"
-                                value="{{ role.title }}" placeholder="ex. Sales Manager">
-                        </div>
-                    </div>
+
+        <div class="um-form-body">
+            <div class="um-field um-role-name-field">
+                <label class="um-label">Role Name <span class="req">*</span></label>
+                <div class="um-input-wrap">
+                    <i class="fas fa-user-shield um-icon"></i>
+                    <input name="title" form="role-form" type="text" class="um-input" value="{{ role.title }}" placeholder="ex. Sales Manager" required>
                 </div>
             </div>
         </div>
-        {% for controller, permission_list in routes.items %}
-        <div class="col-lg-4 col-md-6 col-12 mb-3">
-            <div class="card h-100 border border-gray-300">
-                <div class="card-header min-h-50px bg-light-secondary border-bottom border-gray-300">
-                    <div class="card-title">
-                        <h3 class="card-label">
-                            <div class="row">
-                                <div class="col-10">
-                                    {{ controller }}
-                                </div>
-                                <div class="col-2">
-                                    <div class="form-check form-switch">
-                                        <input form="role-form" type="checkbox"
-                                            class="float-end form-check-input card-checkbox">
-                                    </div>
-                                </div>
-                            </div>
-                        </h3>
-                    </div>
-                </div>
-                <div class="card-body">
-                    <div class="row">
-                        {% for entry in permission_list %}
-                        <div class="col-6 mb-2">
-                            <div class="form-check form-switch">
-                                <input form="role-form" type="checkbox" class="form-check-input permission-checkbox"
-                                    id="{{ entry.permission }}" name="permissions"
-                                    value="{{ entry.json }}" {% if entry.permission in permissions %}checked{% endif %}>
-                                <label class="form-check-label" for="{{ entry.permission }}">{{ entry.title }}</label>
-                            </div>
-                        </div>
-                        {% endfor %}
-                    </div>
-                </div>
-            </div>
-        </div>
-        {% endfor %}
     </div>
 </div>
-{% endblock %}
 
-{% block extra_css %}
-<style>
-    .card-checkbox {
-        position: absolute;
-        right: 0;
-        margin-right: 10px
-    }
-</style>
+<div class="col-12">
+    <div class="um-card">
+        <div class="um-perm-toolbar">
+            <div class="um-perm-toolbar-title">
+                <i class="fas fa-lock-open"></i>
+                <div>
+                    <h3>Permissions</h3>
+                    <p>Toggle what this role is allowed to do.</p>
+                </div>
+            </div>
+            <div class="um-perm-toolbar-right">
+                <div class="um-perm-search-wrap">
+                    <i class="fas fa-magnifying-glass"></i>
+                    <input type="text" id="um-perm-search" class="um-perm-search" placeholder="Search permissions...">
+                </div>
+                <div class="um-select-all">
+                    <label class="um-switch">
+                        <input type="checkbox" id="select-all-checkbox">
+                    </label>
+                    <label for="select-all-checkbox">Select all</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="um-perm-grid" id="um-perm-grid">
+            {% for controller, permission_list in routes.items %}
+            <div class="um-perm-card">
+                <div class="um-perm-card-header">
+                    <div class="um-perm-card-title">
+                        <i class="fas fa-layer-group"></i>
+                        {{ controller }}
+                    </div>
+                    <label class="um-switch">
+                        <input form="role-form" type="checkbox" class="um-perm-toggle-input">
+                    </label>
+                </div>
+                <div class="um-perm-card-body">
+                    {% for entry in permission_list %}
+                    <div class="um-perm-item">
+                        <label for="{{ entry.permission }}">{{ entry.title }}</label>
+                        <label class="um-switch">
+                            <input form="role-form" type="checkbox" class="um-perm-checkbox"
+                                id="{{ entry.permission }}" name="permissions"
+                                value="{{ entry.json }}" {% if entry.permission in permissions %}checked{% endif %}>
+                        </label>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
 {% endblock %}
 
 {% block extra_js %}
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        function checkAllOrNot() {
-            var permissionCheckboxes = this.closest('.card').querySelectorAll('.permission-checkbox');
-            permissionCheckboxes.forEach(function (cb) { cb.checked = this.checked; }, this);
-            updateSelectAll();
+        var selectAll = document.getElementById('select-all-checkbox');
+        var selectedCountEl = document.getElementById('um-perm-selected');
+        var totalCountEl = document.getElementById('um-perm-total');
+
+        function allPermissionCheckboxes() {
+            return document.querySelectorAll('.um-perm-checkbox');
         }
 
-        function updateSelectAll() {
-            var all = document.querySelectorAll('.permission-checkbox');
-            var checked = document.querySelectorAll('.permission-checkbox:checked');
-            document.getElementById('select-all-checkbox').checked = all.length > 0 && checked.length === all.length;
+        function updateCounts() {
+            var all = allPermissionCheckboxes();
+            var checked = document.querySelectorAll('.um-perm-checkbox:checked');
+            selectedCountEl.textContent = checked.length;
+            totalCountEl.textContent = all.length;
+            selectAll.checked = all.length > 0 && checked.length === all.length;
         }
 
-        document.querySelectorAll('.card-checkbox').forEach(function (cb) {
-            cb.addEventListener('click', checkAllOrNot);
-        });
+        function syncGroupToggles() {
+            document.querySelectorAll('.um-perm-card').forEach(function (card) {
+                var items = card.querySelectorAll('.um-perm-checkbox');
+                var checked = card.querySelectorAll('.um-perm-checkbox:checked');
+                var toggle = card.querySelector('.um-perm-toggle-input');
+                toggle.checked = items.length > 0 && checked.length === items.length;
+            });
+        }
 
-        document.getElementById('select-all-checkbox').addEventListener('change', function () {
-            var checked = this.checked;
-            document.querySelectorAll('.permission-checkbox, .card-checkbox').forEach(function (cb) {
-                cb.checked = checked;
+        document.querySelectorAll('.um-perm-toggle-input').forEach(function (cb) {
+            cb.addEventListener('click', function () {
+                var checkboxes = this.closest('.um-perm-card').querySelectorAll('.um-perm-checkbox');
+                checkboxes.forEach(function (item) { item.checked = this.checked; }, this);
+                updateCounts();
             });
         });
 
-        document.querySelectorAll('.permission-checkbox').forEach(function (cb) {
-            cb.addEventListener('change', updateSelectAll);
+        selectAll.addEventListener('change', function () {
+            var checked = this.checked;
+            document.querySelectorAll('.um-perm-checkbox, .um-perm-toggle-input').forEach(function (cb) {
+                cb.checked = checked;
+            });
+            updateCounts();
         });
 
-        updateSelectAll();
+        allPermissionCheckboxes().forEach(function (cb) {
+            cb.addEventListener('change', function () {
+                syncGroupToggles();
+                updateCounts();
+            });
+        });
+
+        var search = document.getElementById('um-perm-search');
+        search.addEventListener('input', function () {
+            var term = search.value.trim().toLowerCase();
+            document.querySelectorAll('.um-perm-card').forEach(function (card) {
+                var visibleItems = 0;
+                card.querySelectorAll('.um-perm-item').forEach(function (item) {
+                    var match = item.textContent.toLowerCase().indexOf(term) !== -1;
+                    item.style.display = match ? '' : 'none';
+                    if (match) visibleItems++;
+                });
+                var groupMatch = card.querySelector('.um-perm-card-title').textContent.toLowerCase().indexOf(term) !== -1;
+                card.style.display = (visibleItems > 0 || groupMatch) ? '' : 'none';
+                if (groupMatch) {
+                    card.querySelectorAll('.um-perm-item').forEach(function (item) { item.style.display = ''; });
+                }
+            });
+        });
+
+        syncGroupToggles();
+        updateCounts();
     });
 </script>
 {% endblock %}

@@ -1,42 +1,84 @@
 {% extends "metronic/master.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link href="{% static 'metronic/css/user-management.css' %}" rel="stylesheet" type="text/css" />
+{% endblock %}
 
 {% block page_actions %}
-<a href="{% url 'metronic:authorization_roles_create' %}" class="btn btn-sm btn-isotope fw-bold">Create</a>
+<a href="{% url 'metronic:authorization_roles_create' %}" class="btn btn-sm btn-isotope fw-bold">
+    <i class="fas fa-plus me-1"></i>Create Role
+</a>
 {% endblock %}
 
 {% block content %}
 <div class="col-12">
-    <div class="card">
-        <div class="card-body">
+    <div class="um-card">
+        <div class="um-hero">
+            <div class="um-hero-dotgrid"></div>
+            <div class="um-hero-shape um-hero-shape-1"></div>
+            <div class="um-hero-shape um-hero-shape-2"></div>
+
+            <div class="um-hero-content">
+                <span class="um-hero-icon"><i class="fas fa-user-shield"></i></span>
+                <div class="um-hero-text">
+                    <h1>Role Management</h1>
+                    <p>Define roles and control what each type of user can access.</p>
+                </div>
+            </div>
+
+            <div class="um-hero-count">
+                <i class="fas fa-layer-group"></i>
+                <span><strong>{{ roles.count }}</strong> total roles</span>
+            </div>
+        </div>
+
+        <div class="um-table-wrap">
             <div class="table-responsive">
-                <table class="text-center table table-sm table-bordered table-stripe table-hover">
+                <table class="um-table table">
                     <thead>
                         <tr>
-                            <th>#SL</th>
-                            <th>Title</th>
-                            <th>Action</th>
+                            <th style="width: 50px;">#SL</th>
+                            <th>Role</th>
+                            <th class="text-center" style="width: 120px;">Action</th>
                         </tr>
                     </thead>
                     <tbody>
                         {% for role in roles %}
                         <tr>
-                            <td>{{ forloop.counter }}</td>
-                            <td>{{ role.title }}</td>
-                            <td class="d-flex justify-content-center">
+                            <td class="text-muted">{{ forloop.counter }}</td>
+                            <td>
+                                <div class="um-role-cell">
+                                    <div class="um-avatar"><i class="fas fa-user-shield"></i></div>
+                                    <div class="um-user-name">{{ role.title }}</div>
+                                </div>
+                            </td>
+                            <td>
                                 {% if role.pk != 1 %}
-                                <a title="Edit" class="btn btn-outline btn-outline-dashed btn-outline-info p-0 me-1"
-                                    href="{% url 'metronic:authorization_roles_edit' role.pk %}">
-                                    <i class="fas fa-edit ms-1"></i>
-                                </a>
-                                <form action="{% url 'metronic:authorization_roles_destroy' role.pk %}" method="POST">
-                                    {% csrf_token %}
-                                    <button title="Delete" onclick="return confirm('Are You Want to Delete This?')"
-                                        type="submit"
-                                        class="btn btn-outline btn-outline-dashed btn-outline-danger p-0 me-1">
-                                        <i class="fa-solid fa-trash ms-1"></i>
-                                    </button>
-                                </form>
+                                <div class="um-actions">
+                                    <a title="Edit" class="um-action-btn"
+                                        href="{% url 'metronic:authorization_roles_edit' role.pk %}">
+                                        <i class="fas fa-pen"></i>
+                                    </a>
+                                    <form action="{% url 'metronic:authorization_roles_destroy' role.pk %}" method="POST">
+                                        {% csrf_token %}
+                                        <button title="Delete" onclick="return confirm('Are You Want to Delete This?')"
+                                            type="submit"
+                                            class="um-action-btn um-action-btn-danger">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
                                 {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="3">
+                                <div class="um-empty">
+                                    <div class="um-empty-icon"><i class="fas fa-user-shield"></i></div>
+                                    <p>No roles found.</p>
+                                </div>
                             </td>
                         </tr>
                         {% endfor %}

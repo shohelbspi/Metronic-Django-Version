@@ -2,9 +2,6 @@ from django.utils import translation
 
 
 class LocaleMiddleware:
-    """Activates the authenticated user's saved locale, or the session locale
-    for guests -- mirrors the Laravel LocaleMiddleware."""
-
     def __init__(self, get_response):
         self.get_response = get_response
 

@@ -22,7 +22,7 @@ class LoginForm(forms.Form):
         if email and password:
             self.user = authenticate(self.request, username=email, password=password)
             if self.user is None:
-                raise forms.ValidationError('These credentials do not match our records.')
+                raise forms.ValidationError('The email or password you entered is incorrect. Please try again.')
         return cleaned
 
 
@@ -67,9 +67,6 @@ class StyledPasswordResetForm(PasswordResetForm):
     email = forms.EmailField(widget=forms.EmailInput(attrs={'class': 'form-control'}))
 
     def get_users(self, email):
-        """Base implementation filters `is_active` -- a Python property here
-        (derived from `status`, the actual Laravel-migrated column), not a
-        queryable field, so it's re-implemented against `status` directly."""
         active_users = User._default_manager.filter(email__iexact=email, status=True)
         return (
             u for u in active_users

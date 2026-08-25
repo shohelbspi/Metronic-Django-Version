@@ -21,7 +21,7 @@ def login_view(request):
         next_url = request.GET.get('next') or request.POST.get('next')
         return redirect(next_url or 'metronic:authorization_welcome')
 
-    return render(request, 'metronic/auth/login.html', {'form': form, 'page_title': 'Terminal Login'})
+    return render(request, 'metronic/auth/login.html', {'form': form, 'page_title': 'Sign In'})
 
 
 @require_POST
