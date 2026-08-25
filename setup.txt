@@ -1,0 +1,212 @@
+====================================================================
+ METRONIC APP KE NOTUN/ONNO DJANGO PROJECT E USE KORAR SETUP GUIDE
+====================================================================
+
+Ei "metronic" app ta ekta standalone Django app (Laravel package er
+Django version) - Role/Permission based authorization, User management,
+Settings, Notifications ar Metronic-themed UI shoho. Onno project e
+lagate hole নিচের ধাপ গুলো follow করতে হবে।
+
+
+--------------------------------------------------------------------
+1) FILE COPY
+--------------------------------------------------------------------
+- `metronic/` app folder (পুরোটা) target project er root e copy করো
+  (jekhane manage.py thake, thik pashe).
+- `locale/en/` ar `locale/bn/` (translation files) chaile copy করো —
+  na korle sidebar er "Dashboard/User/Role..." shudhu English thakbe.
+
+
+--------------------------------------------------------------------
+2) DEPENDENCIES (requirements.txt)
+--------------------------------------------------------------------
+    Django>=4.2,<5
+    Pillow          (avatar/logo image upload field er jonno)
+
+    pip install -r requirements.txt
+
+
+--------------------------------------------------------------------
+3) settings.py -> INSTALLED_APPS
+--------------------------------------------------------------------
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',   # File/Notification model er
+                                      # GenericForeignKey er jonno MUST
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+
+    'metronic',                      # <-- notun app
+    ...
+]
+
+
+--------------------------------------------------------------------
+4) settings.py -> AUTH_USER_MODEL  (SHOB CHEYE IMPORTANT)
+--------------------------------------------------------------------
+AUTH_USER_MODEL = 'metronic.User'
+
+⚠️ Eta MUST set korte hobe project er PROTHOM `migrate` run korar AGE.
+   Purono project e already onno User model diye migrate kora thakle,
+   ei app add kora jabe na shorashori — she khetre custom migration
+   likhe data migrate korte hobe (onek jhamela, tai notun/fresh
+   project e use kora shobcheye shohoj).
+
+
+--------------------------------------------------------------------
+5) settings.py -> MIDDLEWARE
+--------------------------------------------------------------------
+MIDDLEWARE = [
+    'django.middleware.security.SecurityMiddleware',
+    'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.common.CommonMiddleware',
+    'django.middleware.csrf.CsrfViewMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'django.contrib.messages.middleware.MessageMiddleware',
+    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'metronic.middleware.LocaleMiddleware',   # <-- add koro (last e)
+]
+
+
+--------------------------------------------------------------------
+6) settings.py -> TEMPLATES (context_processors)
+--------------------------------------------------------------------
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': [],
+        'APP_DIRS': True,
+        'OPTIONS': {
+            'context_processors': [
+                'django.template.context_processors.debug',
+                'django.template.context_processors.request',
+                'django.template.context_processors.i18n',      # <-- add
+                'django.template.context_processors.media',     # <-- add
+                'django.contrib.auth.context_processors.auth',
+                'django.contrib.messages.context_processors.messages',
+                'metronic.context_processors.site_settings',     # <-- add
+                'metronic.context_processors.notifications',     # <-- add
+            ],
+        },
+    },
+]
+
+
+--------------------------------------------------------------------
+7) settings.py -> AUTH / LOGIN REDIRECT
+--------------------------------------------------------------------
+LOGIN_URL = 'metronic:login'
+LOGIN_REDIRECT_URL = 'metronic:authorization_welcome'
+LOGOUT_REDIRECT_URL = 'metronic:login'
+
+
+--------------------------------------------------------------------
+8) settings.py -> STATIC / MEDIA
+--------------------------------------------------------------------
+STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'      # production e collectstatic
+
+MEDIA_URL = 'media/'
+MEDIA_ROOT = BASE_DIR / 'media'             # settings logo/avatar/file
+                                             # upload eikhane save hobe
+
+(metronic app er nijer static file `metronic/static/metronic/` e
+already ache — Django er AppDirectoriesFinder automatic khuje pabe,
+STATICFILES_DIRS e alada kore add korar dorkar nei.)
+
+
+--------------------------------------------------------------------
+9) settings.py -> I18N (optional, locale/bn use korte chaile)
+--------------------------------------------------------------------
+LANGUAGE_CODE = 'en'
+LANGUAGES = [
+    ('en', 'English'),
+    ('bn', 'Bangla'),
+]
+LOCALE_PATHS = [BASE_DIR / 'locale']
+USE_I18N = True
+
+
+--------------------------------------------------------------------
+10) settings.py -> EMAIL (forgot/reset password er jonno)
+--------------------------------------------------------------------
+DEBUG e console e print hoy (default). Production e real SMTP set
+korte hobe:
+
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = '...'
+EMAIL_PORT = 587
+EMAIL_HOST_USER = '...'
+EMAIL_HOST_PASSWORD = '...'
+EMAIL_USE_TLS = True
+
+
+--------------------------------------------------------------------
+11) project root urls.py
+--------------------------------------------------------------------
+from django.conf import settings
+from django.conf.urls.static import static
+from django.contrib import admin
+from django.urls import include, path
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('metronic.urls')),   # <-- add (ba chaile prefix
+                                           #     diye: path('panel/', ...)
+]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+
+--------------------------------------------------------------------
+12) DATABASE + MIGRATE + SUPERUSER
+--------------------------------------------------------------------
+python manage.py makemigrations metronic   # first time hole lagte pare
+python manage.py migrate
+python manage.py createsuperuser
+   -> Superuser create korlei `metronic/signals.py` er post_save signal
+      automatic "Admin" Role create kore oi user ke assign kore dey
+      (kono seeder lage na).
+
+
+--------------------------------------------------------------------
+13) STATIC FILES (production)
+--------------------------------------------------------------------
+python manage.py collectstatic
+
+
+--------------------------------------------------------------------
+14) PROJECT-SPECIFIC CUSTOMIZATION (na korle default e cholbe, kintu
+    notun project er nijer feature/module add korle eigulo dorkar hote pare)
+--------------------------------------------------------------------
+- metronic/permissions.py -> PERMISSION_REGISTRY:
+  Notun project e notun controller/view thakle, shegular jonno permission
+  codename register korte hobe eikhane, tahole hoi Role create/edit
+  page e checkbox hishebe dekhabe.
+
+- metronic/sidebar_menu.py -> SIDEBAR_MENU:
+  Sidebar e notun menu item add/remove korte ei file edit koro.
+
+- metronic/views/, metronic/urls.py:
+  Notun module er jonno alada app banaiye taar nijer views e
+  `from metronic.permissions import permission_required` import kore
+  use korte paro.
+
+
+--------------------------------------------------------------------
+QUICK CHECKLIST
+--------------------------------------------------------------------
+[ ] metronic/ app copy
+[ ] requirements install (Django, Pillow)
+[ ] INSTALLED_APPS e 'metronic' + contenttypes
+[ ] AUTH_USER_MODEL = 'metronic.User'  (migrate korar AGE set!)
+[ ] MIDDLEWARE e LocaleMiddleware
+[ ] TEMPLATES context_processors (i18n, media, site_settings, notifications)
+[ ] LOGIN_URL / LOGIN_REDIRECT_URL / LOGOUT_REDIRECT_URL
+[ ] STATIC_URL/ROOT, MEDIA_URL/ROOT
+[ ] urls.py e include('metronic.urls')
+[ ] migrate + createsuperuser
+[ ] collectstatic (production)

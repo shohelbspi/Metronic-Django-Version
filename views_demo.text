@@ -1,0 +1,93 @@
+from django.urls import reverse_lazy
+from django.utils.decorators import method_decorator
+from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
+
+from metronic.permissions import permission_required
+
+from .models import Student, Teacher
+from .forms import StudentForm, TeacherForm
+
+# 1. READ (List All Students)
+@method_decorator(permission_required('student_index'), name='dispatch')
+class StudentListView(ListView):
+    model = Student
+    template_name = 'course/student_list.html'
+    context_object_name = 'students'
+    extra_context = {'page_title': 'Students'}
+
+# 2. READ (Single Student Details)
+@method_decorator(permission_required('student_show'), name='dispatch')
+class StudentDetailView(DetailView):
+    model = Student
+    template_name = 'course/student_detail.html'
+    context_object_name = 'student'
+    extra_context = {'page_title': 'Student Details'}
+
+# 3. CREATE (Add New Student)
+@method_decorator(permission_required('student_create'), name='dispatch')
+class StudentCreateView(CreateView):
+    model = Student
+    form_class = StudentForm
+    template_name = 'course/student_form.html'
+    success_url = reverse_lazy('student_list')
+    extra_context = {'page_title': 'Student Create'}
+
+# 4. UPDATE (Edit Student)
+@method_decorator(permission_required('student_update'), name='dispatch')
+class StudentUpdateView(UpdateView):
+    model = Student
+    form_class = StudentForm
+    template_name = 'course/student_form.html'
+    success_url = reverse_lazy('student_list')
+    extra_context = {'page_title': 'Student Update'}
+
+# 5. DELETE (Remove Student)
+@method_decorator(permission_required('student_destroy'), name='dispatch')
+class StudentDeleteView(DeleteView):
+    model = Student
+    template_name = 'course/student_confirm_delete.html'
+    success_url = reverse_lazy('student_list')
+    extra_context = {'page_title': 'Student Delete'}
+
+
+# 1. READ (List All Teachers)
+@method_decorator(permission_required('teacher_index'), name='dispatch')
+class TeacherListView(ListView):
+    model = Teacher
+    template_name = 'course/teacher_list.html'
+    context_object_name = 'teachers'
+    extra_context = {'page_title': 'Teachers'}
+
+# 2. READ (Single Teacher Details)
+@method_decorator(permission_required('teacher_show'), name='dispatch')
+class TeacherDetailView(DetailView):
+    model = Teacher
+    template_name = 'course/teacher_detail.html'
+    context_object_name = 'teacher'
+    extra_context = {'page_title': 'Teacher Details'}
+
+# 3. CREATE (Add New Teacher)
+@method_decorator(permission_required('teacher_create'), name='dispatch')
+class TeacherCreateView(CreateView):
+    model = Teacher
+    form_class = TeacherForm
+    template_name = 'course/teacher_form.html'
+    success_url = reverse_lazy('teacher_list')
+    extra_context = {'page_title': 'Teacher Create'}
+
+# 4. UPDATE (Edit Teacher)
+@method_decorator(permission_required('teacher_update'), name='dispatch')
+class TeacherUpdateView(UpdateView):
+    model = Teacher
+    form_class = TeacherForm
+    template_name = 'course/teacher_form.html'
+    success_url = reverse_lazy('teacher_list')
+    extra_context = {'page_title': 'Teacher Update'}
+
+# 5. DELETE (Remove Teacher)
+@method_decorator(permission_required('teacher_destroy'), name='dispatch')
+class TeacherDeleteView(DeleteView):
+    model = Teacher
+    template_name = 'course/teacher_confirm_delete.html'
+    success_url = reverse_lazy('teacher_list')
+    extra_context = {'page_title': 'Teacher Delete'}

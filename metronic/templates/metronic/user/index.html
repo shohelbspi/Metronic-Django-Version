@@ -1,0 +1,67 @@
+{% extends "metronic/master.html" %}
+
+{% block page_actions %}
+<a href="{% url 'metronic:authorization_users_create' %}" class="btn btn-sm btn-isotope fw-bold">Create</a>
+{% endblock %}
+
+{% block content %}
+<div class="col-12">
+    <div class="card">
+        <div class="card-body">
+            <form method="GET">
+                <div class="row">
+                    <div class="col-md mb-1">
+                        <input type="text" class="form-control form-control-sm" name="name" value="{{ request.GET.name }}" placeholder="Mr. X">
+                    </div>
+                    <div class="col-md mb-1">
+                        <input type="text" class="form-control form-control-sm" name="email" value="{{ request.GET.email }}" placeholder="jone@example.com">
+                    </div>
+                    <div class="col-md mb-1">
+                        <input type="text" class="form-control form-control-sm" name="search" value="{{ request.GET.search }}" placeholder="search term">
+                    </div>
+                    <div class="col-md mb-1">
+                        <button class="btn btn-sm btn-isotope">Filter</button>
+                    </div>
+                </div>
+            </form>
+            <div class="table-responsive">
+                <table class="text-center table table-sm table-bordered table-stripe table-hover">
+                    <thead>
+                        <tr>
+                            <th>#SL</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ user.name }}</td>
+                            <td>{{ user.email }}</td>
+                            <td>{{ user.role.title }}</td>
+                            <td class="d-flex justify-content-center">
+                                <a title="Edit" class="btn btn-outline btn-outline-dashed btn-outline-info p-0 me-1"
+                                    href="{% url 'metronic:authorization_users_edit' user.pk %}">
+                                    <i class="fas fa-edit ms-1"></i>
+                                </a>
+                                <form action="{% url 'metronic:authorization_users_destroy' user.pk %}" method="POST">
+                                    {% csrf_token %}
+                                    <button title="Delete" onclick="return confirm('Are You Want to Delete This?')"
+                                        type="submit"
+                                        class="btn btn-outline btn-outline-dashed btn-outline-danger p-0 me-1">
+                                        <i class="fa-solid fa-trash ms-1"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

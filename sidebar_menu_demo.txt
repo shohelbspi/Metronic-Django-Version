@@ -1,0 +1,18 @@
+"""Sidebar entries owned by the course app; merged into the main
+SIDEBAR_MENU by metronic.sidebar_menu."""
+
+COURSE_SIDEBAR_MENU = [
+    {'header': 'Course'},
+    {
+        'title': 'Students',
+        'icon': 'fas fa-user-graduate',
+        'url': '/course/',
+        'permission': 'student_index',
+    },
+    {
+        'title': 'Teachers',
+        'icon': 'fas fa-chalkboard-teacher',
+        'url': '/course/teachers/',
+        'permission': 'teacher_index',
+    },
+]

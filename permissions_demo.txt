@@ -1,0 +1,49 @@
+"""Permission registry for the course app's Student views, same shape as
+metronic.permissions -- each entry maps a route to a permission codename
+checked via `user.has_permission`, with the usual superadmin bypass. Merged
+into the Role create/edit checkbox tree by metronic.permissions.permission_registry().
+"""
+
+import json
+
+STUDENT_PERMISSIONS = {
+    'index': ('student_index', 'Student Index'),
+    'show': ('student_show', 'Student Show'),
+    'create': ('student_create', 'Student Create'),
+    'update': ('student_update', 'Student Update'),
+    'destroy': ('student_destroy', 'Student Destroy'),
+}
+
+TEACHER_PERMISSIONS = {
+    'index': ('teacher_index', 'Teacher Index'),
+    'show': ('teacher_show', 'Teacher Show'),
+    'create': ('teacher_create', 'Teacher Create'),
+    'update': ('teacher_update', 'Teacher Update'),
+    'destroy': ('teacher_destroy', 'Teacher Destroy'),
+}
+
+
+def _registry(permissions, controller):
+    entries = []
+    for action, (codename, title) in permissions.items():
+        entry = {
+            'namespace': 'course.views',
+            'controller': controller,
+            'method': 'POST' if action in ('create', 'update', 'destroy') else 'GET',
+            'action': action,
+            'permission': codename,
+            'title': title,
+            'uri': f'course/{action}',
+        }
+        entry['json'] = json.dumps(entry)
+        entries.append(entry)
+    return entries
+
+
+def permission_registry():
+    """Grouped {controller_label: [permission entries]}, merged into the
+    main registry so Student/Teacher permissions show up on the Role create/edit page."""
+    return {
+        'Student': _registry(STUDENT_PERMISSIONS, 'StudentView'),
+        'Teacher': _registry(TEACHER_PERMISSIONS, 'TeacherView'),
+    }

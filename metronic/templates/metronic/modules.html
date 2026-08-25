@@ -1,0 +1,30 @@
+{% extends "metronic/master.html" %}
+
+{% block page_actions %}
+<button type="submit" form="setting-form" class="btn btn-sm btn-isotope fw-bold">
+    <i class="fas fa-paper-plane"></i>
+    Save
+</button>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <form action="{% url 'metronic:authorization_app_modules_update' %}" method="POST" id="setting-form">
+            {% csrf_token %}
+            <h5 class="text-center font-weight-bold">Module Blocklist</h5>
+            <hr>
+            {% for module in modules %}
+            <div class="col-lg-4">
+                <div class="mb-2">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" name="modules" value="{{ module }}" {% if module in blocked_modules %}checked{% endif %}>
+                        <label class="form-check-label">{{ module }}</label>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </form>
+    </div>
+</div>
+{% endblock %}

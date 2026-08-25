@@ -1,0 +1,64 @@
+{% load static i18n %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+
+<head>
+    <title>{{ page_title }} | {{ settings.application_name|default:"Isotope IT" }}</title>
+    <meta charset="utf-8" />
+    <meta name="description" content="{{ settings.application_slogan|default:'Isotope IT' }}" />
+    <meta name="keywords" content="{{ settings.application_name|default:'Isotope IT' }}" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="{{ settings.company_name|default:'Isotope IT' }}" />
+    <meta property="og:site_name" content="{{ settings.application_name|default:'Isotope IT' }}" />
+    <link rel="icon" href="{% if settings.favicon %}{{ MEDIA_URL }}{{ settings.favicon }}{% else %}{% static 'metronic/img/favicon.ico' %}{% endif %}" />
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700" />
+
+    <link href="{% static 'metronic/global/plugins.bundle.css' %}" rel="stylesheet" type="text/css" />
+    <link href="{% static 'metronic/css/style.bundle.css' %}" rel="stylesheet" type="text/css" />
+    {% if settings.custom_css %}
+    <style>
+        {{ settings.custom_css|safe }}
+    </style>
+    {% endif %}
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body id="kt_body" class="header-fixed header-tablet-and-mobile-fixed toolbar-enabled toolbar-fixed toolbar-tablet-and-mobile-fixed aside-enabled aside-fixed">
+    <div class="d-flex flex-column flex-root">
+        <div class="page d-flex flex-row flex-column-fluid">
+            {% include 'metronic/elements/sidebar.html' %}
+            <div class="wrapper d-flex flex-column flex-row-fluid" id="kt_wrapper">
+                {% include 'metronic/elements/header.html' %}
+                <div class="content d-flex flex-column flex-column-fluid" id="kt_content">
+                    <div class="toolbar" id="kt_toolbar">
+                        <div id="kt_toolbar_container" class="container-fluid d-flex flex-stack">
+                            <div class="page-title d-flex align-items-center me-3 flex-wrap mb-5 mb-lg-0 lh-1">
+                                <h1 class="d-flex align-items-center text-dark fw-bold my-1 fs-3">{{ page_title }}</h1>
+                            </div>
+                            <div class="d-flex align-items-center py-1">
+                                {% block page_actions %}{% endblock %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post d-flex flex-column-fluid" id="kt_post">
+                        <div id="kt_content_container" class="container-fluid">
+                            {% block content %}{% endblock %}
+                        </div>
+                    </div>
+                </div>
+                {% include 'metronic/elements/footer.html' %}
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'metronic/js/plugins.bundle.js' %}"></script>
+    <script src="{% static 'metronic/js/scripts.bundle.min.js' %}"></script>
+    <script src="{% static 'metronic/libs/alpine.min.js' %}"></script>
+    <script src="{% static 'metronic/js/isotopeit.js' %}"></script>
+    {% include 'metronic/elements/toastr.html' %}
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

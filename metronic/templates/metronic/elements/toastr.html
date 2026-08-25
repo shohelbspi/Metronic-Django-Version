@@ -1,0 +1,14 @@
+{% for message in messages %}
+{% if message.tags == 'error' %}
+<script>
+    Swal.fire({
+        title: "{{ message|escapejs }}",
+        icon: "error",
+    });
+</script>
+{% elif message.tags == 'success' %}
+<script>toastr.success(`{{ message|escapejs }}`)</script>
+{% else %}
+<script>toastr.info(`{{ message|escapejs }}`)</script>
+{% endif %}
+{% endfor %}

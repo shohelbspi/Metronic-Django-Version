@@ -1,0 +1,13 @@
+{% extends "metronic/master.html" %}
+
+{% block content %}
+<div class="col-12">
+    <div class="card">
+        <div class="card-body">
+            <h1>Authorization Module</h1>
+            <p>Welcome to the Authorization Module. Here you can manage user permissions and roles.</p>
+            <a href="{% url 'metronic:authorization_users_index' %}" class="btn btn-primary">Go to</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

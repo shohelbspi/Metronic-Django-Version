@@ -1,0 +1,163 @@
+{% extends "metronic/master.html" %}
+{% load static %}
+
+{% block page_actions %}
+<button type="submit" form="setting-form" class="btn btn-primary fw-bold">
+    <i class="ki-duotone ki-check fs-2"></i>
+    Save Changes
+</button>
+{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body py-10">
+        <form action="{% url 'metronic:settings_store' %}" method="POST" enctype="multipart/form-data" id="setting-form">
+            {% csrf_token %}
+
+            <div class="mb-10">
+                <h5 class="fw-bold mb-6 text-gray-700 border-bottom pb-3">Company Information</h5>
+                <div class="row g-9">
+                    <div class="col-md-4">
+                        <div class="fv-row mb-7">
+                            <label class="fs-6 fw-semibold mb-2 required">Application Name</label>
+                            <input type="text" class="form-control form-control-solid" name="text[application_name]"
+                                value="{{ settings.application_name|default:'Isotope' }}" required>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="fv-row mb-7">
+                            <label class="fs-6 fw-semibold mb-2 required">Application Slogan</label>
+                            <input type="text" class="form-control form-control-solid" name="text[application_slogan]"
+                                value="{{ settings.application_slogan|default:'Software Solution With Smart Technologies' }}" required>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="fv-row mb-7">
+                            <label class="fs-6 fw-semibold mb-2 required">Company Name</label>
+                            <input type="text" class="form-control form-control-solid" name="text[company_name]"
+                                value="{{ settings.company_name|default:'Isotope IT LTD.' }}" required>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="fv-row mb-7">
+                            <label class="fs-6 fw-semibold mb-2 required">Company Email</label>
+                            <input type="email" class="form-control form-control-solid" name="text[company_email]"
+                                value="{{ settings.company_email|default:'info@isotopeit.com' }}" required>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="fv-row mb-7">
+                            <label class="fs-6 fw-semibold mb-2 required">Company Phone</label>
+                            <input type="text" class="form-control form-control-solid" name="text[company_phone]"
+                                value="{{ settings.company_phone|default:'01700000000' }}" required>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="fv-row mb-7">
+                            <label class="fs-6 fw-semibold mb-2 required">Currency</label>
+                            <input type="text" class="form-control form-control-solid" name="text[currency]"
+                                value="{{ settings.currency|default:'tk' }}" required>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="fv-row mb-7">
+                            <label class="fs-6 fw-semibold mb-2">Company Address</label>
+                            <textarea class="form-control form-control-solid" name="text[company_address]" rows="2">{{ settings.company_address|default:'Dhaka Bangladesh' }}</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-10">
+                <h5 class="fw-bold mb-6 text-gray-700 border-bottom pb-3">Customization &amp; Scripts</h5>
+                <div class="row g-9">
+                    <div class="col-md-12">
+                        <div class="fv-row mb-7">
+                            <label class="fs-6 fw-semibold mb-2">Footer Text</label>
+                            <textarea rows="3" name="text[footer_text]" class="form-control form-control-solid">{{ settings.footer_text|default:'Developed by Isotope IT LTD.' }}</textarea>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="fv-row mb-7">
+                            <label class="fs-6 fw-semibold mb-2">Custom CSS</label>
+                            <textarea rows="5" name="text[custom_css]" class="form-control form-control-solid font-monospace" placeholder=".class { color: red; }">{{ settings.custom_css|default:'' }}</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-10">
+                <h5 class="fw-bold mb-8 text-gray-800 border-bottom pb-4">Branding &amp; Logos</h5>
+                <div class="row g-10">
+                    <div class="col-xl-4 col-md-6">
+                        <div class="card card-bordered h-100 shadow-none border-gray-300">
+                            <div class="card-body d-flex flex-column align-items-center text-center p-9">
+                                <label class="fs-5 fw-bold mb-5 text-gray-700">Company Logo</label>
+                                <div class="image-input-wrapper w-175px h-175px border-2 border-gray-200 mb-4" id="preview_company_logo" style="background-image: url('{% if settings.company_logo %}{{ MEDIA_URL }}{{ settings.company_logo }}{% else %}{% static 'metronic/img/isotopeit.png' %}{% endif %}'); background-size: contain; background-position: center; background-repeat: no-repeat; border-radius: 12px;"></div>
+                                <input type="file" name="company_logo" accept=".png, .jpg, .jpeg" class="form-control form-control-sm">
+                                <div class="text-muted fs-7 mt-2">Horizontal logo for header (PNG/JPG)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-4 col-md-6">
+                        <div class="card card-bordered h-100 shadow-none border-gray-300">
+                            <div class="card-body d-flex flex-column align-items-center text-center p-9">
+                                <label class="fs-5 fw-bold mb-5 text-gray-700">Login Logo</label>
+                                <div class="image-input-wrapper w-175px h-175px border-2 border-gray-200 mb-4" id="preview_login_logo" style="background-image: url('{% if settings.login_logo %}{{ MEDIA_URL }}{{ settings.login_logo }}{% else %}{% static 'metronic/img/isotope_p2.png' %}{% endif %}'); background-size: contain; background-position: center; background-repeat: no-repeat; border-radius: 12px;"></div>
+                                <input type="file" name="login_logo" accept=".png, .jpg, .jpeg" class="form-control form-control-sm">
+                                <div class="text-muted fs-7 mt-2">Larger logo for login screen</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-4 col-md-6">
+                        <div class="card card-bordered h-100 shadow-none border-gray-300">
+                            <div class="card-body d-flex flex-column align-items-center text-center p-9">
+                                <label class="fs-5 fw-bold mb-5 text-gray-700">Favicon</label>
+                                <div class="image-input-wrapper w-100px h-100px border-2 border-gray-200 mb-4" id="preview_favicon" style="background-image: url('{% if settings.favicon %}{{ MEDIA_URL }}{{ settings.favicon }}{% else %}{% static 'metronic/img/favicon.ico' %}{% endif %}'); background-size: contain; background-position: center; background-repeat: no-repeat; border-radius: 8px;"></div>
+                                <input type="file" name="favicon" accept=".png, .jpg, .jpeg, .ico" class="form-control form-control-sm">
+                                <div class="text-muted fs-7 mt-2">Browser tab icon (ICO/PNG)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .image-input-wrapper {
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+    .card-bordered:hover {
+        border-color: var(--kt-primary) !important;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    var setupPreview = function (inputName, previewId) {
+        var input = document.querySelector('input[name="' + inputName + '"]');
+        var preview = document.getElementById(previewId);
+        if (input) {
+            input.addEventListener('change', function (e) {
+                if (e.target.files && e.target.files[0]) {
+                    var reader = new FileReader();
+                    reader.onload = function (evt) {
+                        preview.style.backgroundImage = 'url(' + evt.target.result + ')';
+                    };
+                    reader.readAsDataURL(e.target.files[0]);
+                }
+            });
+        }
+    };
+    setupPreview('company_logo', 'preview_company_logo');
+    setupPreview('login_logo', 'preview_login_logo');
+    setupPreview('favicon', 'preview_favicon');
+</script>
+{% endblock %}

@@ -1,0 +1,31 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: dream-metronic\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Navigation"
+msgstr "Navigation"
+
+msgid "Dashboard"
+msgstr "Dashboard"
+
+msgid "Authentication"
+msgstr "Authentication"
+
+msgid "User"
+msgstr "User"
+
+msgid "Role"
+msgstr "Role"
+
+msgid "Settings"
+msgstr "Settings"
+
+msgid "General Setting"
+msgstr "General Setting"
+
+msgid "Module Blocking"
+msgstr "Module Blocking"

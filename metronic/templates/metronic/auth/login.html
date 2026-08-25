@@ -1,0 +1,138 @@
+{% extends "metronic/guest.html" %}
+{% load static %}
+
+{% block content %}
+<div class="pos-auth-wrapper min-vh-100 d-flex align-items-center justify-content-center py-10 px-4 position-relative overflow-hidden" style="background-color: #F1F5F9;">
+    <div class="pos-bg-pattern position-absolute top-0 start-0 w-100 h-100 opacity-25" style="background-image: radial-gradient(#0F172A 1px, transparent 1px); background-size: 24px 24px;"></div>
+    <div class="pos-bg-accent-bar position-absolute top-0 start-0 w-100" style="height: 6px; background: linear-gradient(90deg, #0F172A 0%, #059669 100%);"></div>
+
+    <div class="container position-relative z-index-2 max-w-550px">
+        <div class="row align-items-center justify-content-center g-0">
+            <div class="col-12">
+                <div class="card rounded-0 border-0 bg-white" style="border: 1px solid #CBD5E1 !important; box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);">
+                    <div class="card-header rounded-0 px-8 py-6" style="border-top: 3px solid #0F172A !important; border-left: none !important; border-right: none !important; border-bottom: 1px solid #CBD5E1 !important; background-color: #F8FAFC !important;">
+                        <div class="d-flex align-items-center justify-content-between w-100">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="p-2 bg-white d-inline-flex align-items-center justify-content-center" style="border: 1px solid #CBD5E1;">
+                                    <img src="{% if settings.login_logo %}{{ MEDIA_URL }}{{ settings.login_logo }}{% else %}{% static 'metronic/img/isotope_p2.png' %}{% endif %}" alt="Brand Logo"
+                                        class="img-fluid" style="width: 32px; height: 32px; object-fit: contain;" />
+                                </div>
+                                <div>
+                                    <h3 class="fw-extrabold mb-0 fs-4" style="color: #0F172A;">SIGN IN</h3>
+                                    <div class="fs-7 fw-medium" style="color: #64748B;">Enter your credentials to access your account</div>
+                                </div>
+                            </div>
+                            <span class="badge rounded-0 px-3 py-2 fw-bold text-uppercase" style="background-color: #0F172A; color: #FFFFFF;">LOGIN</span>
+                        </div>
+                    </div>
+
+                    <div class="card-body d-flex flex-column justify-content-center p-8 p-lg-12">
+                        <form method="post" class="form w-100" id="kt_sign_in_form">
+                            {% csrf_token %}
+
+                            <div class="mb-6">
+                                <label class="form-label fw-bold fs-7 text-uppercase mb-2" style="color: #0F172A;">Email Address</label>
+                                <div class="input-group">
+                                    <span class="input-group-text rounded-0 border-end-0 bg-slate-subtle px-4" style="border-color: #CBD5E1; background-color: #F1F5F9;">
+                                        <i class="fa-solid fa-envelope fs-6" style="color: #0F172A;"></i>
+                                    </span>
+                                    <input type="email" placeholder="email@domain.com" name="email"
+                                        class="form-control form-control-lg rounded-0 border-start-0 fs-6" style="border-color: #CBD5E1; color: #0F172A; background-color: #FFFFFF;" required autofocus />
+                                </div>
+                                {% if form.non_field_errors %}
+                                <ul class='text-danger fs-7 mt-2 mb-0 list-unstyled ps-0 fw-semibold'>
+                                    {% for message in form.non_field_errors %}
+                                    <li class="d-flex align-items-center gap-1"><i class="fa-solid fa-triangle-exclamation"></i> {{ message }}</li>
+                                    {% endfor %}
+                                </ul>
+                                {% endif %}
+                            </div>
+
+                            <div class="mb-6">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <label class="form-label fw-bold fs-7 text-uppercase mb-0" style="color: #0F172A;">Password</label>
+                                </div>
+                                <div class="input-group">
+                                    <span class="input-group-text rounded-0 border-end-0 bg-slate-subtle px-4" style="border-color: #CBD5E1; background-color: #F1F5F9;">
+                                        <i class="fa-solid fa-key fs-6" style="color: #0F172A;"></i>
+                                    </span>
+                                    <input type="password" name="password" placeholder="••••••••••••"
+                                        class="form-control form-control-lg rounded-0 border-start-0 fs-6" style="border-color: #CBD5E1; color: #0F172A; background-color: #FFFFFF;" autocomplete="off" required />
+                                </div>
+                                <div class="text-end mt-2">
+                                    <a href="{% url 'metronic:password_reset' %}" class="fs-8 fw-semibold text-hover-primary" style="color: #64748B;">Forgot password?</a>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center justify-content-between mb-8">
+                                <div class="form-check">
+                                    <input class="form-check-input rounded-0 cursor-pointer" type="checkbox" name="remember" id="remember" style="border-color: #CBD5E1; width: 18px; height: 18px;" checked>
+                                    <label class="form-check-label fs-7 fw-semibold ms-1 cursor-pointer" for="remember" style="color: #0F172A;">
+                                        Remember me
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-emerald-sharp-fullwidth fw-bold text-white d-flex align-items-center justify-content-center gap-2 fs-6 tracking-wide text-uppercase" style="background-color: #059669 !important; border-radius: 0px !important; height: 56px; border: none; box-shadow: 0 4px 6px -1px rgba(5, 150, 105, 0.2);">
+                                    <i class="fa-solid fa-right-to-bracket fs-5 text-white" style="color: #FFFFFF !important; font-weight: 900 !important; opacity: 1;"></i> SIGN IN
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="card-footer rounded-0 py-4 px-8 border-top" style="border-color: #E2E8F0 !important; background-color: #F8FAFC;">
+                        <div class="d-flex align-items-center justify-content-between text-muted fs-8">
+                            <span class="d-flex align-items-center gap-1" style="color: #64748B;"><i class="fa-solid fa-lock text-slate" style="color: #0F172A;"></i> SSL Encrypted Terminal Access</span>
+                            <span class="fw-bold font-monospace" style="color: #0F172A;">STATUS: ONLINE</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<style>
+    body {
+        background-color: #F1F5F9 !important;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .max-w-550px {
+        max-width: 550px;
+    }
+
+    .card, .form-control, .input-group-text, .btn, .form-check-input, .badge {
+        border-radius: 0px !important;
+    }
+
+    .form-control:focus {
+        border-color: #0F172A !important;
+        box-shadow: 0 0 0 1px #0F172A !important;
+    }
+
+    .btn-emerald-sharp-fullwidth {
+        background-color: #059669 !important;
+        color: #ffffff !important;
+        border-radius: 0px !important;
+        height: 56px;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn-emerald-sharp-fullwidth:hover {
+        background-color: #047857 !important;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 12px -2px rgba(5, 150, 105, 0.3) !important;
+    }
+
+    .btn-emerald-sharp-fullwidth:active {
+        transform: translateY(0);
+    }
+</style>
+{% endblock %}

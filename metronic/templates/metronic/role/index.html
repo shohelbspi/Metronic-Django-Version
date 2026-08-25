@@ -1,0 +1,49 @@
+{% extends "metronic/master.html" %}
+
+{% block page_actions %}
+<a href="{% url 'metronic:authorization_roles_create' %}" class="btn btn-sm btn-isotope fw-bold">Create</a>
+{% endblock %}
+
+{% block content %}
+<div class="col-12">
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="text-center table table-sm table-bordered table-stripe table-hover">
+                    <thead>
+                        <tr>
+                            <th>#SL</th>
+                            <th>Title</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for role in roles %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ role.title }}</td>
+                            <td class="d-flex justify-content-center">
+                                {% if role.pk != 1 %}
+                                <a title="Edit" class="btn btn-outline btn-outline-dashed btn-outline-info p-0 me-1"
+                                    href="{% url 'metronic:authorization_roles_edit' role.pk %}">
+                                    <i class="fas fa-edit ms-1"></i>
+                                </a>
+                                <form action="{% url 'metronic:authorization_roles_destroy' role.pk %}" method="POST">
+                                    {% csrf_token %}
+                                    <button title="Delete" onclick="return confirm('Are You Want to Delete This?')"
+                                        type="submit"
+                                        class="btn btn-outline btn-outline-dashed btn-outline-danger p-0 me-1">
+                                        <i class="fa-solid fa-trash ms-1"></i>
+                                    </button>
+                                </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

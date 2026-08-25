@@ -1,0 +1,9 @@
+{% now "Y" as current_year %}
+<div class="footer py-4 d-flex flex-lg-column bg-white w-100 shadow-lg" id="kt_footer">
+    <div class="container-fluid d-flex flex-column flex-md-row align-items-center justify-content-between">
+        <div class="text-dark order-2 order-md-1">
+            <span class="text-dark fw-semibold me-1">&copy; {% if current_year > "2023" %}2023 - {{ current_year }}{% else %}2023{% endif %}</span>
+            <a href="https://isotopeit.com" target="_blank" class="text-isotope text-hover-primary">{{ settings.footer_text|default:"Isotope IT Ltd."|safe }}</a>
+        </div>
+    </div>
+</div>
